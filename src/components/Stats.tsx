@@ -1,6 +1,8 @@
 import { Award, Users, Briefcase, Trophy } from 'lucide-react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Stats = () => {
+  const [ref, isVisible] = useScrollAnimation();
   const stats = [
     {
       icon: Award,
@@ -29,14 +31,14 @@ const Stats = () => {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-rose-500 via-pink-500 to-purple-500 relative overflow-hidden">
+    <section className="py-24 bg-gradient-to-br from-rose-500 via-pink-500 to-purple-500 relative overflow-hidden" ref={ref}>
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
             Our Experience in Numbers
           </h2>
@@ -49,7 +51,10 @@ const Stats = () => {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="group text-center p-8 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-500 transform hover:scale-105"
+              className={`group text-center p-8 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-700 transform hover:scale-105 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl group-hover:shadow-2xl transform group-hover:rotate-12 transition-all duration-500">
                 <stat.icon className="w-8 h-8 text-rose-500" />

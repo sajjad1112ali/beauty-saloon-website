@@ -34,7 +34,7 @@ const Navigation = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
           ? 'bg-white/95 backdrop-blur-lg shadow-lg'
-          : 'bg-transparent'
+          : 'bg-gradient-to-b from-gray-900/50 to-gray-900/0 backdrop-blur-sm'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

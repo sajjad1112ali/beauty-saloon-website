@@ -1,6 +1,8 @@
 import { Scissors, Sparkles, Palette, Hand, Heart, Phone } from 'lucide-react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Pricing = () => {
+  const [ref, isVisible] = useScrollAnimation();
   const services = [
     {
       icon: Scissors,
@@ -35,9 +37,9 @@ const Pricing = () => {
   ];
 
   return (
-    <section id="pricing" className="py-24 bg-gradient-to-b from-rose-50 to-white">
+    <section id="pricing" className="py-24 bg-gradient-to-b from-rose-50 to-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             Transparent & Affordable Pricing
           </h2>
@@ -50,7 +52,10 @@ const Pricing = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className="group relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100"
+              className={`group relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-2 border border-gray-100 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className={`w-12 h-12 bg-gradient-to-br ${service.gradient} rounded-xl flex items-center justify-center mb-4 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-md`}>
                 <service.icon className="w-6 h-6 text-white" />

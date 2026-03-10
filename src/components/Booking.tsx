@@ -1,12 +1,15 @@
 import { Calendar, Clock, CheckCircle, ArrowRight } from 'lucide-react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Booking = () => {
+  const [ref, isVisible] = useScrollAnimation();
+
   return (
-    <section id="booking" className="py-24 bg-white relative overflow-hidden">
+    <section id="booking" className="py-24 bg-white relative overflow-hidden" ref={ref}>
       <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-50 to-purple-50 opacity-50"></div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div className={`text-center mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             Book Your Beauty Experience
           </h2>
@@ -15,7 +18,7 @@ const Booking = () => {
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div className={`bg-white rounded-3xl shadow-2xl overflow-hidden transition-all duration-700 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
           <div className="grid grid-cols-1 lg:grid-cols-2">
             <div className="bg-gradient-to-br from-rose-500 via-pink-500 to-purple-500 p-12 text-white">
               <h3 className="text-3xl font-bold mb-8">Why Book With Us?</h3>

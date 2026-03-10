@@ -1,6 +1,8 @@
 import { Droplets, Clock, Scissors, Wind, Sparkles } from 'lucide-react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Treatments = () => {
+  const [ref, isVisible] = useScrollAnimation();
   const treatments = [
     {
       icon: Droplets,
@@ -29,9 +31,9 @@ const Treatments = () => {
   ];
 
   return (
-    <section id="treatments" className="py-24 bg-white">
+    <section id="treatments" className="py-24 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-rose-50 to-pink-50 rounded-full shadow-md mb-6 border border-rose-100">
             <Sparkles className="w-4 h-4 text-rose-500" />
             <span className="text-sm font-medium text-gray-700">Exclusive Treatments</span>
@@ -48,7 +50,10 @@ const Treatments = () => {
           {treatments.map((treatment, index) => (
             <div
               key={index}
-              className="group relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 border border-gray-100"
+              className={`group relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 transform hover:-translate-y-1 border border-gray-100 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className="flex items-start space-x-6">
                 <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-br ${treatment.color} rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>

@@ -1,6 +1,8 @@
 import { Award, Heart, Sparkles, TrendingUp, DollarSign } from 'lucide-react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const WhyChooseUs = () => {
+  const [ref, isVisible] = useScrollAnimation();
   const features = [
     {
       icon: Award,
@@ -30,9 +32,9 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section id="why-choose-us" className="py-24 bg-white">
+    <section id="why-choose-us" className="py-24 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             Why Choose Our Salon
           </h2>
@@ -45,8 +47,10 @@ const WhyChooseUs = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="group relative p-8 bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 border border-rose-100"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className={`group relative p-8 bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-700 border border-rose-100 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-rose-500 to-pink-500 rounded-2xl opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
 
